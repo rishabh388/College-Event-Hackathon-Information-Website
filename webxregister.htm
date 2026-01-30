@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Academic Event Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link id="heading-font-link" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link id="body-font-link" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['var(--font-heading-name)', 'sans-serif'],
+            body: ['var(--font-body-name)', 'sans-serif'],
+          },
+          colors: {
+            indigo: {
+              900: '#1E293B',
+              800: '#334155',
+            },
+            cyan: {
+              500: '#06B6D4',
+              600: '#0891B2',
+            },
+            amber: {
+              500: '#F59E0B',
+            },
+            slate: {
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              800: '#1E293B',
+            }
+          },
+          spacing: {
+            base: 'var(--space-base)',
+          },
+          borderRadius: {
+            small: 'var(--radius-small)',
+            large: 'var(--radius-large)',
+          },
+          boxShadow: {
+            custom: 'var(--shadow-custom)',
+            'custom-hover': 'var(--shadow-custom-hover)',
+            'card': '0 2px 8px rgba(0,0,0,0.12), 0 16px 32px rgba(0,0,0,0.08)',
+            'card-hover': '0 4px 12px rgba(0,0,0,0.16), 0 24px 48px rgba(0,0,0,0.12)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --font-heading-name: 'Manrope';
+      --font-body-name: 'Inter';
+      --font-heading: 'Manrope', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --letter-spacing-heading: -0.01em;
+      --letter-spacing-body: 0px;
+      --space-base: 1rem;
+      --radius-small: 8px;
+      --radius-large: 16px;
+      --border-width: 1px;
+      --shadow-color: 0 0 0;
+      --shadow-offset-x: 0px;
+      --shadow-offset-y: 4px;
+      --shadow-blur: 6px;
+      --shadow-spread: -1px;
+      --shadow-opacity: 0.1;
+      --shadow-custom: 0 2px 8px rgba(0,0,0,0.12), 0 16px 32px rgba(0,0,0,0.08);
+      --shadow-custom-hover: 0 4px 12px rgba(0,0,0,0.16), 0 24px 48px rgba(0,0,0,0.12);
+    }
+    
+    body {
+      background-color: #1E293B;
+      color: #F8FAFC;
+    }
+
+    .form-input {
+      transition: border-color 240ms ease-out, box-shadow 240ms ease-out;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #06B6D4;
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    }
+
+    .checkbox-custom:checked {
+      background-color: #06B6D4;
+      border-color: #06B6D4;
+    }
+  </style>
+</head>
+<body class="font-body" style="height: auto; min-height: 100%;">
+
+  <!-- Sticky Mobile CTA (Bottom) -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden h-16 bg-cyan-500 text-white flex items-center justify-between px-6 shadow-lg">
+    <div class="flex flex-col">
+      <span class="text-xs font-medium opacity-90">Registration closes soon</span>
+      <span class="text-sm font-bold text-amber-100">3 days remaining</span>
+    </div>
+    <button class="bg-white text-cyan-600 px-4 py-2 rounded-small font-bold text-sm">Complete Now</button>
+  </div>
+
+  <!-- Navigation -->
+ <nav class="sticky top-0 z-40 bg-[#1E293B]/95 backdrop-blur-sm border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20 items-center">
+        <div class="EventHub">
+          <div class="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center">
+            <IMG src="DL-ns-42317ca7-12f3-4ab9-aec6-abad80f07e66_1000089922.jpg"></IMG>
+          </div>
+          <span class="font-heading font-bold text-2xl tracking-tight text-white"><a href="webxdesign.htm">GLA TECH</a> </span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+           <a href="webxdesign.htm" class="text-slate-300 hover:text-cyan-500 transition-colors font-medium">Home</a>
+          <a href="webxschedule.htm" class="text-slate-300 hover:text-cyan-500 transition-colors font-medium">Schedule</a>
+          <a href="webxspeaker.htm" class="text-slate-300 hover:text-cyan-500 transition-colors font-medium">Speakers</a>
+          <button class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-2.5 rounded-small font-bold transition-colors shadow-lg shadow-cyan-500/20">
+           <a href="webxregister.htm"> Register</a>
+          </button>
+        </div>
+        <div class="md:hidden">
+          <button class="text-white p-2">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Registration Hero -->
+  <section class="relative pt-12 pb-8 px-4 sm:px-6 lg:px-8 max-h-[400px]">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+        Step 1 of 3
+      </div>
+      <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-4">
+        Register for <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Global Tech Summit</span>
+      </h1>
+      <p class="font-body text-lg text-slate-300 max-w-2xl mx-auto">
+        Join 5,000+ innovators for three days of workshops, hackathons, and networking. Secure your spot today.
+      </p>
+    </div>
+  </section>
+
+  <!-- Registration Form -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+    <div class="bg-slate-800 rounded-large border border-slate-700 shadow-card overflow-hidden">
+      
+      <!-- Progress Bar -->
+      <div class="bg-slate-900 px-6 py-4 border-b border-slate-700">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium text-slate-300">Registration Progress</span>
+          <span class="text-sm font-bold text-cyan-400">33%</span>
+        </div>
+        <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+          <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-500" style="width: 33%"></div>
+        </div>
+      </div>
+
+      <form class="p-6 md:p-8 space-y-8">
+        
+        <!-- Personal Information Section -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+              <i data-lucide="user" class="w-5 h-5 text-cyan-400"></i>
+            </div>
+            <h2 class="font-heading text-2xl font-bold text-white">Personal Information</h2>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">First Name *</label>
+              <input type="text" placeholder="John" class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Last Name *</label>
+              <input type="text" placeholder="Doe" class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Email Address *</label>
+              <input type="email" placeholder="john.doe@example.com" class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Phone Number *</label>
+              <input type="tel" placeholder="+1 (555) 000-0000" class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm" required>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-300 mb-2">Organization / Company</label>
+              <input type="text" placeholder="Tech Innovations Inc." class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Job Title</label>
+              <input type="text" placeholder="Software Engineer" class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Country *</label>
+              <select class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm" required>
+                <option value="">Select Country</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="ca">Canada</option>
+                <option value="au">Australia</option>
+                <option value="in">India</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Selection Section -->
+        <div class="pt-8 border-t border-slate-700">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+              <i data-lucide="calendar-check" class="w-5 h-5 text-cyan-400"></i>
+            </div>
+            <h2 class="font-heading text-2xl font-bold text-white">Event Selection</h2>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Ticket Type -->
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-3">Ticket Type *</label>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="relative cursor-pointer">
+                  <input type="radio" name="ticket" value="basic" class="peer sr-only" checked>
+                  <div class="bg-slate-900 border-2 border-slate-700 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/5 rounded-large p-4 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-heading font-bold text-white">Basic Pass</span>
+                      <span class="text-cyan-400 font-bold">$299</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Access to keynotes and main sessions</p>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer">
+                  <input type="radio" name="ticket" value="premium" class="peer sr-only">
+                  <div class="bg-slate-900 border-2 border-slate-700 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/5 rounded-large p-4 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-heading font-bold text-white">Premium Pass</span>
+                      <span class="text-cyan-400 font-bold">$599</span>
+                    </div>
+                    <p class="text-xs text-slate-400">All workshops + networking events</p>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer">
+                  <input type="radio" name="ticket" value="vip" class="peer sr-only">
+                  <div class="bg-slate-900 border-2 border-slate-700 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/5 rounded-large p-4 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-heading font-bold text-white">VIP Pass</span>
+                      <span class="text-cyan-400 font-bold">$999</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Full access + exclusive perks</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Workshop Selection -->
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-3">Select Workshops (Optional)</label>
+              <div class="space-y-3">
+                <label class="flex items-start gap-3 p-4 bg-slate-900 border border-slate-700 rounded-small cursor-pointer hover:border-slate-600 transition-colors">
+                  <input type="checkbox" class="checkbox-custom mt-1 w-5 h-5 rounded border-slate-600 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-medium text-white">Advanced AI Systems Architecture</span>
+                      <span class="text-cyan-400 text-sm font-bold">+$99</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Oct 15, 09:00 AM • Dr. Sarah Chen</p>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 p-4 bg-slate-900 border border-slate-700 rounded-small cursor-pointer hover:border-slate-600 transition-colors">
+                  <input type="checkbox" class="checkbox-custom mt-1 w-5 h-5 rounded border-slate-600 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-medium text-white">Cybersecurity Essentials</span>
+                      <span class="text-cyan-400 text-sm font-bold">+$99</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Oct 18, 11:00 AM • Marcus Johnson</p>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 p-4 bg-slate-900 border border-slate-700 rounded-small cursor-pointer hover:border-slate-600 transition-colors">
+                  <input type="checkbox" class="checkbox-custom mt-1 w-5 h-5 rounded border-slate-600 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-medium text-white">UI/UX Design Sprint</span>
+                      <span class="text-cyan-400 text-sm font-bold">+$79</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Oct 17, 02:00 PM • Elena Rodriguez</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Dietary Preferences -->
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Dietary Preferences</label>
+              <select class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm">
+                <option value="">No restrictions</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="gluten-free">Gluten-free</option>
+                <option value="halal">Halal</option>
+                <option value="kosher">Kosher</option>
+                <option value="other">Other (specify in notes)</option>
+              </select>
+            </div>
+
+            <!-- Special Requirements -->
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">Special Requirements / Notes</label>
+              <textarea rows="3" placeholder="Any accessibility needs, allergies, or special requests..." class="form-input w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Summary -->
+        <div class="pt-8 border-t border-slate-700">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+              <i data-lucide="credit-card" class="w-5 h-5 text-cyan-400"></i>
+            </div>
+            <h2 class="font-heading text-2xl font-bold text-white">Payment Summary</h2>
+          </div>
+
+          <div class="bg-slate-900 rounded-large p-6 space-y-4">
+            <div class="flex items-center justify-between text-slate-300">
+              <span>Basic Pass</span>
+              <span class="font-bold">$299.00</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-300">
+              <span>Workshops (0 selected)</span>
+              <span class="font-bold">$0.00</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-400 text-sm">
+              <span>Processing Fee</span>
+              <span>$15.00</span>
+            </div>
+            <div class="pt-4 border-t border-slate-700 flex items-center justify-between">
+              <span class="font-heading text-xl font-bold text-white">Total</span>
+              <span class="font-heading text-2xl font-bold text-cyan-400">$314.00</span>
+            </div>
+          </div>
+
+          <!-- Promo Code -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-slate-300 mb-2">Promo Code</label>
+            <div class="flex gap-2">
+              <input type="text" placeholder="Enter code" class="form-input flex-1 bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-small text-sm">
+              <button type="button" class="bg-slate-700 hover:bg-slate-600 text-white px-6 py-3 rounded-small font-medium transition-colors">
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="pt-8 border-t border-slate-700">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="checkbox-custom mt-1 w-5 h-5 rounded border-slate-600 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900" required>
+            <span class="text-sm text-slate-300">
+              I agree to the <a href="#" class="text-cyan-400 hover:text-cyan-300 underline">Terms and Conditions</a> and <a href="#" class="text-cyan-400 hover:text-cyan-300 underline">Privacy Policy</a>. I understand that all sales are final and tickets are non-refundable.
+            </span>
+          </label>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="pt-6 flex flex-col sm:flex-row gap-4">
+          <button type="button" class="flex-1 bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white px-8 py-4 rounded-small font-bold text-lg transition-all">
+            Save as Draft
+          </button>
+          <button type="submit" class="flex-1 bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-4 rounded-small font-bold text-lg transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transform hover:-translate-y-0.5">
+            Continue to Payment
+          </button>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="flex items-center justify-center gap-2 text-slate-400 text-sm pt-4">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Secure SSL encrypted payment processing</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Trust Indicators -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-slate-800/50 border border-slate-700 rounded-large p-6 text-center">
+        <div class="w-12 h-12 bg-cyan-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="users" class="w-6 h-6 text-cyan-400"></i>
+        </div>
+        <h3 class="font-heading font-bold text-white mb-2">5,000+ Attendees</h3>
+        <p class="text-sm text-slate-400">Join innovators from around the world</p>
+      </div>
+      <div class="bg-slate-800/50 border border-slate-700 rounded-large p-6 text-center">
+        <div class="w-12 h-12 bg-cyan-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="award" class="w-6 h-6 text-cyan-400"></i>
+        </div>
+        <h3 class="font-heading font-bold text-white mb-2">50+ Workshops</h3>
+        <p class="text-sm text-slate-400">Hands-on learning experiences</p>
+      </div>
+      <div class="bg-slate-800/50 border border-slate-700 rounded-large p-6 text-center">
+        <div class="w-12 h-12 bg-cyan-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="star" class="w-6 h-6 text-cyan-400"></i>
+        </div>
+        <h3 class="font-heading font-bold text-white mb-2">4.9/5 Rating</h3>
+        <p class="text-sm text-slate-400">From previous attendees</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1E293B] border-t border-slate-700 pt-16 pb-24 md:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="col-span-1 md:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center">
+              <i data-lucide="calendar" class="text-white w-5 h-5"></i>
+            </div>
+            <span class="font-heading font-bold text-xl tracking-tight text-white">EventHub</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Connecting innovators, creators, and visionaries through world-class events and workshops.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="text-slate-400 hover:text-cyan-500 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-cyan-500 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-cyan-500 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-white mb-6">Events</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Workshops</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Hackathons</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Competitions</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Speakers</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-white mb-6">Support</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Contact Us</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Refund Policy</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-white mb-6">Need Help?</h4>
+          <p class="text-slate-400 text-sm mb-4">Our support team is here to assist you.</p>
+          <a href="mailto:support@eventhub.com" class="text-cyan-400 hover:text-cyan-300 text-sm font-medium">support@eventhub.com</a>
+        </div>
+      </div>
+      
+      <div class="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-slate-500 text-sm">© 2024 EventHub. All rights reserved.</p>
+        <div class="flex gap-6 text-sm text-slate-500">
+          <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

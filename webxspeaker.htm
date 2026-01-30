@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speakers - Academic Event Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link id="heading-font-link" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link id="body-font-link" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['var(--font-heading-name)', 'sans-serif'],
+            body: ['var(--font-body-name)', 'sans-serif'],
+          },
+          colors: {
+            indigo: {
+              900: '#1E293B',
+              800: '#334155',
+            },
+            cyan: {
+              500: '#06B6D4',
+              600: '#0891B2',
+            },
+            amber: {
+              500: '#F59E0B',
+            },
+            slate: {
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              800: '#1E293B',
+            }
+          },
+          spacing: {
+            base: 'var(--space-base)',
+          },
+          borderRadius: {
+            small: 'var(--radius-small)',
+            large: 'var(--radius-large)',
+          },
+          boxShadow: {
+            custom: 'var(--shadow-custom)',
+            'custom-hover': 'var(--shadow-custom-hover)',
+            'card': '0 2px 8px rgba(0,0,0,0.12), 0 16px 32px rgba(0,0,0,0.08)',
+            'card-hover': '0 4px 12px rgba(0,0,0,0.16), 0 24px 48px rgba(0,0,0,0.12)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --font-heading-name: 'Manrope';
+      --font-body-name: 'Inter';
+      --font-heading: 'Manrope', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --letter-spacing-heading: -0.01em;
+      --letter-spacing-body: 0px;
+      --space-base: 1rem;
+      --radius-small: 8px;
+      --radius-large: 16px;
+      --border-width: 1px;
+      --shadow-color: 0 0 0;
+      --shadow-offset-x: 0px;
+      --shadow-offset-y: 4px;
+      --shadow-blur: 6px;
+      --shadow-spread: -1px;
+      --shadow-opacity: 0.1;
+      --shadow-custom: 0 2px 8px rgba(0,0,0,0.12), 0 16px 32px rgba(0,0,0,0.08);
+      --shadow-custom-hover: 0 4px 12px rgba(0,0,0,0.16), 0 24px 48px rgba(0,0,0,0.12);
+    }
+    
+    body {
+      background-color: #1E293B;
+      color: #F8FAFC;
+    }
+
+    .card-hover-effect {
+      transition: transform 240ms ease-out, box-shadow 240ms ease-out;
+    }
+    
+    .card-hover-effect:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-custom-hover);
+    }
+
+    .speaker-image-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .speaker-image-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(30, 41, 59, 0.8) 100%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 240ms ease-out;
+    }
+
+    .card-hover-effect:hover .speaker-image-wrapper::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-body" style="height: auto; min-height: 100%;">
+
+  <!-- Sticky Mobile CTA (Bottom) -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden h-16 bg-cyan-500 text-white flex items-center justify-between px-6 shadow-lg">
+    <div class="flex flex-col">
+      <span class="text-xs font-medium opacity-90">Registration closes soon</span>
+      <span class="text-sm font-bold text-amber-100">3 days remaining</span>
+    </div>
+    <button class="bg-white text-cyan-600 px-4 py-2 rounded-small font-bold text-sm">Register Now</button>
+  </div>
+
+  <!-- Navigation -->
+ <nav class="sticky top-0 z-40 bg-[#1E293B]/95 backdrop-blur-sm border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20 items-center">
+        <div class="EventHub">
+          <div class="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center">
+            <IMG src="DL-ns-42317ca7-12f3-4ab9-aec6-abad80f07e66_1000089922.jpg"></IMG>
+          </div>
+          <span class="font-heading font-bold text-2xl tracking-tight text-white"><a href="webxdesign.htm">GLA TECH</a> </span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+           <a href="webxdesign.htm" class="text-slate-300 hover:text-cyan-500 transition-colors font-medium">Home</a>
+          <a href="webxschedule.htm" class="text-slate-300 hover:text-cyan-500 transition-colors font-medium">Schedule</a>
+          <a href="webxspeaker.htm" class="text-slate-300 hover:text-cyan-500 transition-colors font-medium">Speakers</a>
+          <button class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-2.5 rounded-small font-bold transition-colors shadow-lg shadow-cyan-500/20">
+           <a href="webxregister.htm"> Register</a>
+          </button>
+        </div>
+        <div class="md:hidden">
+          <button class="text-white p-2">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-16 pb-12 px-4 sm:px-6 lg:px-8 max-h-[400px]">
+    <div class="max-w-7xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-6">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        50+ Industry Leaders
+      </div>
+      <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
+        Meet Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Expert Speakers</span>
+      </h1>
+      <p class="font-body text-lg text-slate-300 max-w-3xl mx-auto mb-8 leading-relaxed">
+        Learn from the brightest minds in technology, innovation, and entrepreneurship. Our speakers are industry pioneers, thought leaders, and visionaries shaping the future.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+    
+    <!-- Filter Tabs -->
+    <div class="flex overflow-x-auto pb-8 gap-4 no-scrollbar mb-12">
+      <button class="bg-cyan-500 text-white px-6 py-2 rounded-full font-medium whitespace-nowrap shadow-lg shadow-cyan-500/20">All Speakers</button>
+      <button class="bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white px-6 py-2 rounded-full font-medium whitespace-nowrap border border-slate-700 transition-colors">Keynote</button>
+      <button class="bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white px-6 py-2 rounded-full font-medium whitespace-nowrap border border-slate-700 transition-colors">AI & ML</button>
+      <button class="bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white px-6 py-2 rounded-full font-medium whitespace-nowrap border border-slate-700 transition-colors">Web Development</button>
+      <button class="bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white px-6 py-2 rounded-full font-medium whitespace-nowrap border border-slate-700 transition-colors">Design</button>
+      <button class="bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white px-6 py-2 rounded-full font-medium whitespace-nowrap border border-slate-700 transition-colors">Cybersecurity</button>
+    </div>
+
+    <!-- Featured Keynote Speakers -->
+    <div class="mb-16">
+      <h2 class="font-heading text-3xl font-bold text-white mb-8">Keynote Speakers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Keynote Speaker 1 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect">
+          <div class="grid md:grid-cols-5 gap-6">
+            <div class="md:col-span-2 speaker-image-wrapper h-64 md:h-auto">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dr. Sarah Chen" class="w-full h-full object-cover">
+            </div>
+            <div class="md:col-span-3 p-6 md:py-8">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Keynote</span>
+              </div>
+              <h3 class="font-heading text-2xl font-bold text-white mb-2">Dr. Sarah Chen</h3>
+              <p class="text-cyan-400 text-sm font-medium mb-4">Chief AI Officer, TechCorp</p>
+              <p class="text-slate-400 text-sm mb-6 leading-relaxed">Pioneer in neural network architecture with 15+ years of experience. Former lead researcher at Google AI, now shaping the future of enterprise AI solutions.</p>
+              
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-xs font-medium">AI & Machine Learning</span>
+                <span class="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-xs font-medium">Neural Networks</span>
+                <span class="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-xs font-medium">Deep Learning</span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <div class="flex gap-3">
+                  <a href="#" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                  </a>
+                </div>
+                <button class="text-cyan-400 hover:text-cyan-300 text-sm font-medium flex items-center gap-2 transition-colors">
+                  View Session
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Keynote Speaker 2 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect">
+          <div class="grid md:grid-cols-5 gap-6">
+            <div class="md:col-span-2 speaker-image-wrapper h-64 md:h-auto">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Marcus Johnson" class="w-full h-full object-cover">
+            </div>
+            <div class="md:col-span-3 p-6 md:py-8">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Keynote</span>
+              </div>
+              <h3 class="font-heading text-2xl font-bold text-white mb-2">Marcus Johnson</h3>
+              <p class="text-cyan-400 text-sm font-medium mb-4">Founder & CEO, SecureNet</p>
+              <p class="text-slate-400 text-sm mb-6 leading-relaxed">Cybersecurity expert and ethical hacker. Built one of the world's most secure cloud infrastructures, protecting over 10 million users globally.</p>
+              
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-xs font-medium">Cybersecurity</span>
+                <span class="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-xs font-medium">Cloud Security</span>
+                <span class="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-xs font-medium">Ethical Hacking</span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <div class="flex gap-3">
+                  <a href="#" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                  </a>
+                  <a href="#" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                  </a>
+                </div>
+                <button class="text-cyan-400 hover:text-cyan-300 text-sm font-medium flex items-center gap-2 transition-colors">
+                  View Session
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- All Speakers Grid -->
+    <div class="mb-16">
+      <h2 class="font-heading text-3xl font-bold text-white mb-8">All Speakers</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        
+        <!-- Speaker Card 1 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Elena Rodriguez" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Workshop</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">Elena Rodriguez</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">Senior UX Designer, Adobe</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Design systems expert with a passion for creating intuitive user experiences.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">UI/UX</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Design Systems</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 2 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="David Kim" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-teal-500/10 text-teal-400 border border-teal-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Workshop</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">David Kim</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">Lead Developer, Microsoft</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Full-stack developer specializing in cloud-native applications and microservices.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Cloud</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Microservices</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 3 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Priya Sharma" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Panel</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">Priya Sharma</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">Data Scientist, Amazon</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Machine learning researcher focused on natural language processing and computer vision.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">ML</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">NLP</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 4 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Alex Turner" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-teal-500/10 text-teal-400 border border-teal-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Workshop</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">Alex Turner</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">Blockchain Architect, Coinbase</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Web3 pioneer building decentralized applications and smart contract platforms.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Blockchain</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Web3</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 5 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="James Wilson" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Workshop</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">James Wilson</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">DevOps Engineer, Netflix</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Infrastructure automation expert with expertise in Kubernetes and CI/CD pipelines.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">DevOps</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Kubernetes</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 6 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sophie Anderson" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Panel</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">Sophie Anderson</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">Product Manager, Spotify</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Product strategy leader with a track record of launching successful consumer apps.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Product</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Strategy</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 7 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ryan Martinez" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-teal-500/10 text-teal-400 border border-teal-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Workshop</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">Ryan Martinez</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">Mobile Developer, Uber</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">iOS and Android expert building high-performance mobile applications at scale.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Mobile</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">iOS/Android</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Speaker Card 8 -->
+        <article class="bg-slate-800 rounded-large border border-slate-700 overflow-hidden card-hover-effect flex flex-col">
+          <div class="speaker-image-wrapper h-64 relative">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maya Patel" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Workshop</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading text-xl font-bold text-white mb-1">Maya Patel</h3>
+            <p class="text-cyan-400 text-sm font-medium mb-3">AI Ethics Researcher, MIT</p>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">Leading voice in responsible AI development and algorithmic fairness research.</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">AI Ethics</span>
+              <span class="bg-slate-700 text-slate-300 px-2 py-1 rounded text-xs font-medium">Research</span>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <button class="text-cyan-400 hover:text-cyan-300 text-xs font-medium transition-colors">View Profile</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 rounded-large p-12 text-center">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Want to Speak at Our Event?</h2>
+      <p class="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">We're always looking for passionate speakers to share their expertise. Submit your proposal and join our lineup of industry leaders.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <button class="bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-3.5 rounded-small font-bold transition-colors shadow-lg shadow-cyan-500/25">
+          Submit Proposal
+        </button>
+        <button class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-8 py-3.5 rounded-small font-bold transition-colors">
+          Speaker Guidelines
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1E293B] border-t border-slate-700 pt-16 pb-24 md:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="col-span-1 md:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center">
+              <i data-lucide="calendar" class="text-white w-5 h-5"></i>
+            </div>
+            <span class="font-heading font-bold text-xl tracking-tight text-white">EventHub</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Connecting innovators, creators, and visionaries through world-class events and workshops.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="text-slate-400 hover:text-cyan-500 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-cyan-500 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+            <a href="#" class="text-slate-400 hover:text-cyan-500 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-white mb-6">Events</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Workshops</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Hackathons</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Competitions</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Speakers</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-white mb-6">Resources</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Schedule</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Venue Map</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">Code of Conduct</a></li>
+            <li><a href="#" class="hover:text-cyan-500 transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-heading font-bold text-white mb-6">Stay Updated</h4>
+          <p class="text-slate-400 text-sm mb-4">Subscribe to our newsletter for the latest updates.</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="Enter email" class="bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded-small text-sm w-full focus:outline-none focus:border-cyan-500 transition-colors">
+            <button class="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-small transition-colors">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-slate-500 text-sm">© 2024 EventHub. All rights reserved.</p>
+        <div class="flex gap-6 text-sm text-slate-500">
+          <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
